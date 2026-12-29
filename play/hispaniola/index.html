@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beach the Hispaniola · Playbound</title>
+<meta name="description" content="A scene from Treasure Island, Chapter 26, as a game. Beach the ship before the pirates reach Jim.">
+<meta property="og:title" content="Beach the Hispaniola">
+<meta property="og:description" content="A scene from Treasure Island you can play. Can you land the gold spot?">
+<meta property="og:image" content="https://imaginelennon.github.io/worldgaming/og.png">
+<meta property="og:url" content="https://imaginelennon.github.io/worldgaming/play/hispaniola/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<style>
+@font-face{font-family:Literata;src:url(../../fonts/literata-opsz-normal.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Schibsted;src:url(../../fonts/schibsted-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--ink:#15172b;--mut:#565a70;--line:#dadde4;--bg:#f7f8f5;--card:#fdfdfb;--acc:#2440d9;--good:#1e7a4a;--bad:#b3362c}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Schibsted,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:12px 16px 6px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font:600 18px/1 Literata,Georgia,serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo svg{width:22px;height:22px}
+header small{color:var(--mut);font-size:12px}
+.wrap{max-width:1100px;margin:0 auto;padding:6px 12px 40px;display:grid;gap:14px}
+@media(min-width:900px){.wrap{grid-template-columns:420px 1fr;align-items:start}.stage{position:sticky;top:10px}}
+.stage{position:relative;background:#14324d;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;aspect-ratio:9/14;max-height:80vh;width:100%;margin:0 auto}
+canvas{display:block;width:100%;height:100%}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(10,24,40,.72);color:#fff;gap:10px}
+.over[hidden]{display:none}.over h2{margin:0;font-size:22px}.over p{margin:0;max-width:300px;color:#d7e2f0;font-size:14px}
+.over table{border-collapse:collapse;font-size:14px;color:#e8eef7;margin:4px 0}.over td{padding:2px 10px;text-align:left}.over td+td{text-align:right;font-weight:600}
+.big{font-size:34px;font-weight:800}
+.btn{border:0;border-radius:999px;padding:11px 22px;font:600 15px system-ui;background:#fff;color:var(--ink);cursor:pointer;display:inline-block;text-decoration:none}
+.btn.pri{background:#ffcf4a}.btn.out{background:#fff;border:1px solid var(--line)}
+.prologue{font:italic 16px/1.5 Georgia,serif;color:#f3dfae;max-width:300px;margin-bottom:6px}
+.prologue p{margin:0 0 6px;color:#f3dfae;opacity:0;animation:pro 1s ease forwards}
+@keyframes pro{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.book{display:flex;gap:14px;align-items:flex-start}
+.cover{flex:0 0 86px;height:128px;border-radius:6px;background:linear-gradient(160deg,#7a2f1d,#3b1408);color:#f3dfae;display:flex;flex-direction:column;justify-content:space-between;padding:10px 8px;font:700 13px/1.15 Georgia,serif;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.cover small{font:600 10px system-ui;color:#e8c98a}
+.book h3{margin:0 0 2px}.book p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.more{font-size:14px;color:var(--mut)}.more a{color:var(--acc)}
+</style>
+</head>
+<body class="shared">
+<header>
+  <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c4-1.6 8.5-1.6 13 1v19c-4.5-2.6-9-2.6-13-1z" fill="#2440d9"/><path d="M29 7c-4-1.6-8.5-1.6-13 1v19c4.5-2.6 9-2.6 13-1z" fill="#15172b"/><path d="M20 13.5l5 3-5 3z" fill="#e9b949"/></svg>Playbound</a>
+  <small>Treasure Island, chapter 26</small>
+</header>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="over" id="over"></div>
+  </div>
+  <div style="display:grid;gap:14px">
+    <div class="card book">
+      <div class="cover"><span>Treasure Island</span><small>Robert Louis Stevenson</small></div>
+      <div>
+        <h3>Treasure Island</h3>
+        <p>A boy, a map and a ship full of pirates. This game is a scene from Chapter 26.</p>
+        <div class="btns">
+          <a class="btn pri" id="readB" href="https://www.gutenberg.org/ebooks/120" target="_blank" rel="noopener">Read the book free</a>
+          <button class="btn out" id="shareB">Share this game</button>
+        </div>
+        <div class="note" id="shareNote"></div>
+      </div>
+    </div>
+    <div class="card more">More scenes from great books are coming. <a href="../../#shelf">See the shelf</a></div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
